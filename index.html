@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PROGO — Gestión inteligente de pedidos | PROVIALIM S.A.C.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<main class="stage">
+  <div class="phone" role="application" aria-label="Prototipo PROGO">
+
+    <!-- ============ 1. INICIO DE SESIÓN ============ -->
+    <section class="screen is-active nonav" id="s-login">
+      <div class="login-hero">
+        <div class="hero-shelves" aria-hidden="true"></div>
+        <div class="hero-logo">
+          <svg viewBox="0 0 64 56" width="72" height="64" aria-hidden="true">
+            <circle cx="20" cy="12" r="5" fill="#f4b8c1"/><circle cx="30" cy="10" r="5" fill="#f4d58a"/><circle cx="40" cy="12" r="5" fill="#9ad0a8"/>
+            <path d="M4 8h6l6 30h30l6-20H18" fill="none" stroke="#111" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="22" cy="46" r="4.2" fill="#111"/><circle cx="42" cy="46" r="4.2" fill="#111"/>
+          </svg>
+          <h1 class="hero-name">PROGO</h1>
+          <p class="hero-tag">Gestión inteligente de pedidos</p>
+        </div>
+      </div>
+      <div class="login-form">
+        <input class="in-pill" id="in-email" type="email" placeholder="Correo electrónico" autocomplete="username" />
+        <input class="in-pill" id="in-pass" type="password" placeholder="Contraseña" autocomplete="current-password" />
+        <p class="form-error" id="login-error" hidden>Ingresa tu correo y contraseña.</p>
+        <button class="btn-orange" id="btn-login">Inicio de Sesión</button>
+        <button class="link-mini" data-nav="s-dashboard,Home">¿Olvidaste tu contraseña?</button>
+      </div>
+      <div class="login-foot">
+        <p class="terms">Al iniciar sesión aceptas los Términos de uso y la Política de privacidad de PROVIALIM S.A.C</p>
+        <p class="company">PROVIALIM S.A.C</p>
+      </div>
+    </section>
+
+    <!-- ============ 2. DASHBOARD ============ -->
+    <section class="screen" id="s-dashboard">
+      <div class="pad greet-head">
+        <div>
+          <p class="greet">Buenos días,</p>
+          <p class="greet-name">Carlos Mendoza</p>
+          <p class="greet-sub">Supermercado Central - Zona Norte</p>
+        </div>
+        <button class="logout-btn" id="btn-logout"><span data-i="logout"></span>Salir</button>
+      </div>
+      <div class="kpi-band">
+        <div class="kpi"><b>3</b><span>Pedidos Hoy</span></div>
+        <div class="kpi"><b>2</b><span>En camino</span></div>
+        <div class="kpi"><b>11</b><span>entregados</span></div>
+      </div>
+      <div class="pad">
+        <h2 class="h-navy">ACCESOS RÁPIDOS</h2>
+        <div class="access-grid">
+          <button class="access" data-nav="s-catalog,Catalogo"><span class="ac-ico" data-i="box"></span>Catálogo</button>
+          <button class="access" data-nav="s-status,Compras"><span class="ac-ico" data-i="list"></span>Mis pedidos</button>
+          <button class="access" data-nav="s-dispatch,Despacho"><span class="ac-ico" data-i="box"></span>Despachos</button>
+          <button class="access" data-nav="s-delivery,Entrega"><span class="ac-ico" data-i="truck"></span>Entregas</button>
+        </div>
+        <p class="new-order" data-nav="s-catalog,Catalogo">Crear nuevo pedido</p>
+        <h2 class="h-navy">ACTIVIDAD RECIENTE</h2>
+        <div class="recent">
+          <div class="rec-row"><span class="rec-ic" data-i="pkg"></span><div class="rec-tx"><b>ORD-2026-015</b><small>Superm. El Ahorro · Hace 2 h</small></div><span class="badge blue">En camino</span></div>
+          <div class="rec-row"><span class="rec-ic" data-i="pkg"></span><div class="rec-tx"><b>ORD-2026-029</b><small>Bodega Santa Rosa · Ayer</small></div><span class="badge green">Entregado</span></div>
+          <div class="rec-row"><span class="rec-ic" data-i="pkg"></span><div class="rec-tx"><b>ORD-2026-046</b><small>Minimarket Los Andes · Ayer</small></div><span class="badge blue">Confirmado</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 3. CATÁLOGO ============ -->
+    <section class="screen" id="s-catalog">
+      <div class="pad">
+        <h2 class="h-plain">CATÁLOGO DE PRODUCTOS</h2>
+        <div class="search"><span class="mag" data-i="search"></span><input id="search" type="search" placeholder="Buscar por nombre o SKU" /></div>
+        <div class="chips" id="chips">
+          <button class="chip is-active" data-cat="Todos">Todos</button>
+          <button class="chip" data-cat="Aceites">Aceites</button>
+          <button class="chip" data-cat="Granos">Granos</button>
+          <button class="chip" data-cat="Lacteos">Lácteos</button>
+        </div>
+        <p class="found" id="found">8 producto(s) encontrado(s)</p>
+        <div id="product-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ 4. DETALLE DEL PRODUCTO ============ -->
+    <section class="screen nonav" id="s-product">
+      <div class="pad">
+        <button class="back" data-nav="s-catalog,Catalogo">‹ DETALLE DEL PRODUCTO</button>
+      </div>
+      <div id="product-detail"></div>
+    </section>
+
+    <!-- ============ 5. CARRITO ============ -->
+    <section class="screen" id="s-cart">
+      <div class="pad"><button class="back" data-nav="s-catalog,Catalogo">‹ CARRITO DE COMPRAS</button></div>
+      <div id="cart-body"></div>
+    </section>
+
+    <!-- ============ 6. ESTADO DEL PEDIDO ============ -->
+    <section class="screen" id="s-status">
+      <div class="pad"><button class="back" data-nav="s-dashboard,Home">‹ ESTADO DEL PEDIDO</button></div>
+      <div class="pad">
+        <div class="order-card">
+          <div class="oc-top"><span class="oc-lbl">N° de pedido</span><span class="badge blue">En camino</span></div>
+          <p class="oc-id">ORD-2026-0092</p>
+          <div class="oc-grid">
+            <div><span>Cliente</span><b>Carlos Mendoza</b></div>
+            <div><span>Fecha</span><b>26 Jun 2026</b></div>
+            <div><span>Productos</span><b>5 líneas / 28 und.</b></div>
+            <div><span>Total</span><b>S/ 214.40</b></div>
+          </div>
+        </div>
+        <div class="progress-head"><span>PROGRESO DEL PEDIDO</span><b>50%</b></div>
+        <div class="progress"><i style="width:50%"></i></div>
+        <div class="timeline">
+          <div class="tl done"><span class="tl-dot"></span><div><b>Recibido</b><small>Pedido registrado en el sistema</small><small>26 Jun · 9:14 AM</small></div></div>
+          <div class="tl done"><span class="tl-dot"></span><div><b>En Almacén</b><small>Pedido siendo preparado</small><small>26 Jun · 10:30 AM</small></div></div>
+          <div class="tl"><span class="tl-dot"></span><div><b>En Ruta</b><small>Camión en camino al punto de entrega</small><small>Estimado: 2:00 PM</small></div></div>
+          <div class="tl"><span class="tl-dot"></span><div><b>Entregado</b><small>Recepción confirmada por el cliente</small><small>Estimado: 4:00 PM</small></div></div>
+        </div>
+        <div class="delivery-info">
+          <h3 class="h-plain sm">INFORMACIÓN DE ENTREGA</h3>
+          <p class="di-row"><span data-i="pin"></span><b>Supermercado El Ahorro</b></p>
+          <p class="di-sub">Av. La Marina 420, San Miguel, Lima</p>
+          <p class="di-row"><span data-i="truck"></span><b>Jorge Huanca</b></p>
+          <p class="di-sub">Conductor asignado</p>
+          <p class="di-row"><span data-i="clock"></span><b>Fecha estimada: 26 Jun 2026, 4:00 PM</b></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ 7. PEDIDOS PARA DESPACHAR ============ -->
+    <section class="screen" id="s-dispatch">
+      <div class="pad">
+        <p class="panel-tag">Panel - Jefe de almacén</p>
+        <h2 class="panel-title">Pedidos para despachar</h2>
+        <div class="tabs" id="dispatch-tabs">
+          <button class="tab is-active" data-f="Todos">Todos</button>
+          <button class="tab" data-f="Pendiente">Pendientes</button>
+          <button class="tab" data-f="Listo">Listos</button>
+        </div>
+        <div id="dispatch-list"></div>
+      </div>
+    </section>
+
+    <!-- ============ 8. GESTIÓN DE ENTREGAS ============ -->
+    <section class="screen" id="s-delivery">
+      <div class="pad">
+        <p class="panel-tag">Panel - Supervisor de Logística</p>
+        <h2 class="panel-title">Gestión de entregas</h2>
+        <div class="chips" id="delivery-chips">
+          <button class="chip is-active" data-f="Todos">Todos</button>
+          <button class="chip" data-f="Asignado">Asignado</button>
+          <button class="chip" data-f="En camino">En camino</button>
+          <button class="chip" data-f="Entregado">Entregado</button>
+        </div>
+      </div>
+      <div class="kpi-band four">
+        <div class="kpi"><b>3</b><span>Total</span></div>
+        <div class="kpi"><b>2</b><span>Asignados</span></div>
+        <div class="kpi"><b>1</b><span>En camino</span></div>
+        <div class="kpi"><b>1</b><span>Entregados</span></div>
+      </div>
+      <div class="pad"><div id="delivery-list"></div></div>
+    </section>
+
+    <!-- ============ 9. ACTUALIZAR ESTADO ============ -->
+    <section class="screen nonav" id="s-update">
+      <div class="pad"><button class="back big" data-nav="s-delivery,Entrega">‹ Actualizar estado</button></div>
+      <div class="pad" id="update-body"></div>
+    </section>
+
+    <!-- ============ BOTTOM NAV ============ -->
+    <nav class="bottomnav" id="bottomnav">
+      <button class="nav-item" data-nav="s-dashboard,Home" data-k="Home"><span data-i="home"></span>Home</button>
+      <button class="nav-item" data-nav="s-catalog,Catalogo" data-k="Catalogo"><span data-i="box"></span>Catálogo</button>
+      <button class="nav-item" data-nav="s-cart,Compras" data-k="Compras"><span data-i="cart"></span>Compras</button>
+      <button class="nav-item" data-nav="s-dispatch,Despacho" data-k="Despacho"><span data-i="list"></span>Despacho</button>
+      <button class="nav-item" data-nav="s-delivery,Entrega" data-k="Entrega"><span data-i="truck"></span>Entrega</button>
+    </nav>
+
+    <div class="toast" id="toast" hidden></div>
+  </div>
+  <p class="stage-caption">Prototipo funcional · PROGO — PROVIALIM S.A.C.</p>
+</main>
+<script src="script.js"></script>
+</body>
+</html>
